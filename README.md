@@ -2,7 +2,43 @@
 ## Clash客户端汇总
 
 | 客户端                 | Windows | Mac  | Android | Linux | 官方仓库                                                     | 备份仓库                                              | 教程                                                         |
-| ---------------------- | ------- | ---- | ------- | ----- | ------------------------------------------------------------ | ----------------------------------------------------- | ------------------------------------------------------------ |
+| --------------git clone https://github.com/ghlef/clash-HkyTher-.git
+cd clash-HkyTher-https://github.com/ghlef/clash-HkyTher-.gitgit add README.ar.md
+git commit -m "Add Arabic README"
+git push origin mainREADME.ar.mdapiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hlyther-web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: hlyther-web
+  template:
+    metadata:
+      labels:
+        app: hlyther-web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hlyther-web
+spec:
+  selector:
+    app: hlyther-web
+  ports:
+    - port: 80
+      targetPort: 80
+  type: LoadBalancerkubectl apply -f deployment.yaml
+kubectl get pods
+kubectl get services
+kubectl get deploymentsdeployment.yaml-------- | ------- | ---- | ------- | ----- | ------------------------------------------------------------ | ----------------------------------------------------- | ------------------------------------------------------------ |
 | Clash Verge Rev        | ✅       | ✅    | ❌       | ✅     | [前往](https://github.com/clash-verge-rev/clash-verge-rev/releases) |                                                       | [前往](https://github.com/clashbk/clash/wiki/clash-verge-rev) |
 | Clash Mi               | ✅       | ✅    | ✅       | ✅     | [前往](https://github.com/KaringX/clashmi/releases)          |                                                       | [前往](https://github.com/clashbk/clash/wiki/clash-mi)       |
 | FlClash                | ✅       | ✅    | ✅       | ✅     | [前往](https://github.com/chen08209/FlClash/releases)        |                                                       | [前往](https://github.com/clashbk/clash/wiki/flclash )       |
